@@ -1,0 +1,80 @@
+# Build, test and bundle on Apple Silicon and Intel, with the GPU self-test
+# and both sanitizers: Cove Music alone, then with every mod built in. Both
+# apps are uploaded as artifacts.
+name: macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-15 is arm64; macos-15-intel is the last x86_64 image.
+        # macos-14 was dropped: GitHub retired that image in November 2026,
+        # so jobs asking for it never start.
+        # Cove still supports macOS 14; it just can't be tested there in CI.
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode (Swift 6)
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$XCODE" ]; then
+            echo "No Xcode 16 (Swift 6) on this runner" >&2
+            exit 1
+          fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          swift --version
+          sw_vers
+
+      - name: verify.sh (+ TSan / ASan)
+        run: |
+          chmod +x verify.sh build_app.sh
+          SANITIZE=1 ./verify.sh
+
+      - name: Repeat the test suite 10x (base + every mod)
+        run: |
+          for i in $(seq 1 10); do
+            echo "::group::run $i"
+            COVE_MODS=all swift test 2>&1 | tail -n 3
+            status=${PIPESTATUS[0]}
+            echo "::endgroup::"
+            [ "$status" -eq 0 ] || { echo "run $i failed"; exit 1; }
+          done
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-logs-${{ matrix.runner }}
+          path: .verify-logs/
+          if-no-files-found: ignore
+
+      - name: Upload Cove Music
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cove-Music-${{ matrix.runner }}
+          path: dist/Cove.app
+
+      - name: Bundle with every mod
+        run: ./build_app.sh --with all
+
+      - name: Upload Cove with every mod
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cove-all-mods-${{ matrix.runner }}
+          path: dist/Cove.app

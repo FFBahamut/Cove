@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Only used with the hardened runtime (HARDENED=1 ./build_app.sh, which
+	     Tools/release.sh uses for notarized builds). Each line is something
+	     Cove already does that the hardened runtime blocks otherwise. Mods
+	     that need more (Calendar) have it added by build_app.sh. -->
+	<!-- Now Playing from Spotify / Music / browsers (AppleScript). -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<!-- System audio capture (Core Audio tap). -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+</dict>
+</plist>

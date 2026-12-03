@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Cove</string>
+	<key>CFBundleExecutable</key>
+	<string>Cove</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.cove.app</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Cove</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.3.9</string>
+	<key>CFBundleVersion</key>
+	<string>15</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Cove uses ScreenCaptureKit only to tap system audio for the live spectrum visualizer. No screen content is recorded, stored or transmitted.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Cove reads the current track (title, artist, position, and lyrics from Music) from Spotify, Music and media tabs in your browser so it can show what is playing and control playback.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Cove analyzes system audio output locally to animate the island's visualizer. Audio never leaves your Mac.</string>
+	<key>CoveUpdateFeedURL</key>
+	<string></string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Cove</string>
+</dict>
+</plist>

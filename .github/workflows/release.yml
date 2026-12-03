@@ -1,0 +1,97 @@
+# Makes a GitHub Release when a version tag is pushed, e.g. v2.3.8:
+# builds a universal Cove.app (Cove Music alone), zips it, and attaches the
+# zip to a Release whose notes are that version's section of CHANGELOG.md.
+#
+# The app is ad-hoc signed and NOT notarized (no Developer ID here), so
+# people opening it need the steps in the README's Install section.
+# Runs on v*.*.* version tags; see CHANGELOG.md for release notes.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write   # create the Release and upload the zip
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode 16 (Swift 6; universal builds need full Xcode)
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$XCODE" ]; then
+            echo "::error::No Xcode 16 (Swift 6) on this runner"
+            exit 1
+          fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          swift --version
+
+      - name: Check the tag matches the app version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          APP_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
+          if [ "$TAG_VERSION" != "$APP_VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match CFBundleShortVersionString $APP_VERSION in Resources/Info.plist"
+            exit 1
+          fi
+          echo "VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/            { exit }
+            found                        { print }
+          ' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::CHANGELOG.md has no '## [$VERSION]' section"
+            exit 1
+          fi
+          cat >> release-notes.md <<'EOF'
+
+          ---
+
+          **Installing:** unzip, move Cove.app to Applications, and open it once with
+          right-click › Open (macOS 14) or System Settings › Privacy & Security ›
+          Open Anyway (macOS 15 and later). The app isn't notarized; see the README's
+          Install section, including the `xattr` command if macOS says it's damaged.
+          This download is Cove Music alone. Mods are built in from source.
+          EOF
+          cat release-notes.md
+
+      - name: Test
+        run: swift test
+
+      - name: Build (universal)
+        run: |
+          chmod +x build_app.sh
+          UNIVERSAL=1 ./build_app.sh
+          lipo -archs dist/Cove.app/Contents/MacOS/Cove
+
+      - name: Zip
+        run: |
+          cd dist
+          ditto -c -k --keepParent Cove.app "Cove-${VERSION}.zip"
+          shasum -a 256 "Cove-${VERSION}.zip" > "Cove-${VERSION}.zip.sha256"
+          cat "Cove-${VERSION}.zip.sha256"
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/Cove-${VERSION}.zip" \
+            "dist/Cove-${VERSION}.zip.sha256" \
+            --title "Cove ${VERSION}" \
+            --notes-file release-notes.md \
+            --verify-tag

@@ -1,0 +1,67 @@
+# --- Build output -----------------------------------------------------------
+.build/
+.build-*/
+.swiftpm/
+dist/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+*.app/
+*.dSYM/
+*.o
+*.dylib
+*.a
+
+# --- Release and download archives (attach them to a GitHub Release instead) -
+*.zip
+*.dmg
+*.pkg
+*.tar.gz
+update.json
+
+# --- Patches and merge leftovers --------------------------------------------
+*.patch
+*.diff
+*.orig
+*.rej
+
+# --- Logs and test output ---------------------------------------------------
+.verify-logs/
+*.log
+Cove-Measure/
+Cove-TestLogs/
+
+# --- Scratch folders from test and optimization passes ----------------------
+Cove-Harness/
+Cove-Downloads/
+Cove-Baseline/
+Cove-PreDocs/
+Cove-private-extras/
+Cove-backup*/
+
+# --- Tools ------------------------------------------------------------------
+Mods/.add_mod.lock/
+__pycache__/
+*.pyc
+
+# --- Secrets and signing material (never commit these) ----------------------
+.env
+.env.*
+*.pem
+*.p8
+*.p12
+*.cer
+*.key
+*.mobileprovision
+*.keychain
+*.keychain-db
+
+# --- Local, per-machine files -----------------------------------------------
+CLAUDE.local.md
+.DS_Store
+.AppleDouble
+._*
+*.swp
+*~
+.vscode/
+.idea/

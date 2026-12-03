@@ -1,0 +1,97 @@
+name: Bug report
+description: Something in Cove or one of its mods doesn't work right.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security problems go through the Security tab instead (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Play a song in Spotify
+        2. Open the island with Option-N
+        3. …
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Apple menu › About This Mac.
+      placeholder: macOS 15.3 (24D60)
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model
+      description: And whether it has a notch, and any external displays.
+      placeholder: MacBook Air M2 (notch), plus a 27" external display
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Cove version and mods
+      description: The version at the bottom of Settings, whether you downloaded a release or built it yourself, and the --with list you built with.
+      placeholder: 2.3.9, built myself with --with shelf,timer
+    validations:
+      required: true
+  - type: dropdown
+    id: player
+    attributes:
+      label: Music app
+      description: What was playing when it happened? Pick all that apply.
+      multiple: true
+      options:
+        - Spotify (app)
+        - Apple Music
+        - Safari
+        - Chrome
+        - Arc
+        - Brave
+        - Edge
+        - Vivaldi
+        - Firefox
+        - Another app
+        - Nothing was playing
+    validations:
+      required: true
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: Permission status
+      description: Cove menu › Permissions › Permission Status… shows these. Tick the ones that are granted.
+      options:
+        - label: System Audio Recording (or Screen Recording on macOS 14.0–14.1)
+        - label: Automation for the music app above
+        - label: Accessibility (optional)
+        - label: Calendars (Calendar mod only)
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Visualizer / audio
+        - Now Playing, artwork or lyrics
+        - Island layout, hover or position
+        - Settings
+        - A mod
+        - Building
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: For audio problems, paste ~/Library/Logs/Cove/diagnostics.txt (menu › Audio Diagnostics… while music plays). For build problems, the end of the build output.
+      render: text
