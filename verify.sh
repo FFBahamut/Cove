@@ -36,6 +36,17 @@ record() {   # record <name> <status: PASS|FAIL|SKIP> [detail]
     return 0
 }
 
+print_failure_details() { # print_failure_details <logfile> [display-path]
+    local logfile="$1"
+    local label="${2:-${logfile}}"
+    local matches
+    matches="$(LC_ALL=C grep -anE -C 2 "✘|Issue recorded|recorded an issue|error:|failed after" "${logfile}" 2>/dev/null | head -n 80 || true)"
+    if [[ -n "${matches}" ]]; then
+        echo "    ${RED}Matching failure lines in ${label}:${RESET}"
+        printf '%s\n' "${matches}" | sed 's/^/      /'
+    fi
+}
+
 run_step() { # run_step <name> <logfile> <command...>
     local name="$1" log="$2"
     shift 2
@@ -55,6 +66,11 @@ run_step() { # run_step <name> <logfile> <command...>
         echo "    ${GREEN}PASS${RESET}"
         record "${name}" PASS
     else
+        case "${log}" in
+            test.log|tsan.log|asan.log)
+                print_failure_details "${LOG_DIR}/${log}" "${LOG_DIR}/${log}"
+                ;;
+        esac
         echo "    ${RED}FAIL${RESET} (last lines of ${LOG_DIR}/${log}):"
         tail -n 25 "${LOG_DIR}/${log}" | sed 's/^/      /'
         record "${name}" FAIL "see ${LOG_DIR}/${log}"

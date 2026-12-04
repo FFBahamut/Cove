@@ -5,8 +5,9 @@ name: macOS
 
 on:
   push:
+    branches:
+      - main
   pull_request:
-  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -62,11 +63,12 @@ jobs:
           done
 
       - name: Upload logs
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: verify-logs-${{ matrix.runner }}
           path: .verify-logs/
+          retention-days: 7
           if-no-files-found: ignore
 
       - name: Upload Cove Music

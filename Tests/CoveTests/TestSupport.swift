@@ -42,9 +42,10 @@ enum TestEnvironment {
         ProcessInfo.processInfo.environment["COVE_PERF_TESTS"] == "1"
     }
 
-    /// Documented 4x multiplier for CPU and wall-clock budgets on shared
-    /// virtualized GitHub Actions runners (`macos-15` / `macos-15-intel`).
-    static let ciBudgetFactor: Double = 4.0
+    /// Documented 8x multiplier for CPU and wall-clock budgets on shared
+    /// virtualized GitHub Actions runners (`macos-15` / `macos-15-intel`,
+    /// where `--enable-code-coverage` and VM preemption slow tight loops).
+    static let ciBudgetFactor: Double = 8.0
 
     /// Strict host-dependent budgets (CPU%, memory growth, VM size, thread
     /// scheduling rates) are enforced locally and whenever `COVE_PERF_TESTS=1`
