@@ -220,19 +220,14 @@ extension CoveSuite {
             XCTAssertEqual(builder.shapeCount, 0)
         }
 
-        /// ThreadSanitizer and AddressSanitizer instrument every memory
-        /// access (~3–5x slower on tight mesh loops); keep the 2 ms budget
-        /// for uninstrumented runs and allow up to 8 ms under sanitizers.
-        private static var runningUnderSanitizer: Bool {
-            guard let handle = dlopen(nil, RTLD_NOW) else { return false }
-            return dlsym(handle, "__tsan_init") != nil || dlsym(handle, "__asan_init") != nil
-        }
-
         @Test func testMeshBuildCostFitsTheFrameBudget() {
             var builder = VisualizerMeshBuilder()
             var rng = Rng(state: 99)
             let size = CGSize(width: 300, height: 46)
-            let budgetMs = Self.runningUnderSanitizer ? 8.0 : 2.0
+            let budgetMs = TestEnvironment.scaledBudget(2.0)
+            if TestEnvironment.runningUnderSanitizer {
+                print("[skip] MeshTests frame-budget assertion skipped under \(TestEnvironment.sanitizerName) (3-10x overhead)")
+            }
             for style in VisualizerStyle.allCases {
                 var durations: [Double] = []
                 durations.reserveCapacity(600)
@@ -251,7 +246,9 @@ extension CoveSuite {
                     String(
                         format: "[mesh] %@: p50 %.3f ms, p99 %.3f ms, %d shapes, %d vertices",
                         style.rawValue, p50, p99, builder.shapeCount, builder.vertexCount))
-                XCTAssertLessThan(p50, budgetMs, "\(style) mesh build is far below the 16.6 ms frame budget")
+                if !TestEnvironment.runningUnderSanitizer {
+                    XCTAssertLessThan(p50, budgetMs, "\(style) mesh build is far below the 16.6 ms frame budget")
+                }
             }
         }
     }

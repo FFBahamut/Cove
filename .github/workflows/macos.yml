@@ -39,10 +39,17 @@ jobs:
           swift --version
           sw_vers
 
-      - name: verify.sh (+ TSan / ASan)
+      - name: verify.sh (TSan / ASan on arm64)
         run: |
           chmod +x verify.sh build_app.sh
-          SANITIZE=1 ./verify.sh
+          # ThreadSanitizer and AddressSanitizer run on macos-15 (arm64) only:
+          # both sanitizers together exceed 10 minutes on the slower macos-15-intel
+          # VM, while full build, tests, codesign, and Metal checks still run on Intel.
+          if [ "${{ matrix.runner }}" = "macos-15" ]; then
+            SANITIZE=1 ./verify.sh
+          else
+            ./verify.sh
+          fi
 
       - name: Repeat the test suite 10x (base + every mod)
         run: |

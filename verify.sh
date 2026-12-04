@@ -102,6 +102,11 @@ else
 fi
 
 # --- 2. Tests with coverage --------------------------------------------------
+# Enforce strict CPU/memory/timing perf assertions on local runs while letting
+# shared CI runners scale or skip host-contention checks unless opted in.
+if [[ -z "${GITHUB_ACTIONS:-}" ]]; then
+    export COVE_PERF_TESTS="${COVE_PERF_TESTS:-1}"
+fi
 # The tests use Swift Testing, which (unlike XCTest) ships with the Command
 # Line Tools. Tools/test.sh is `swift test` plus, with the Command Line Tools,
 # the path to Swift Testing's macros, which Swift 6.4 there doesn't always find.

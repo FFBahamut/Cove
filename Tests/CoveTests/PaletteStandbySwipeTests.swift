@@ -144,7 +144,11 @@ extension CoveSuite {
             XCTAssertNotNil(ArtworkPalette.extract(rgba: big, width: 1_000, height: 1_000))
             let ms = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e6
             print(String(format: "[palette] 1000×1000 extraction: %.2f ms", ms))
-            XCTAssertLessThan(ms, 50)
+            if TestEnvironment.runningUnderSanitizer {
+                print("[skip] PaletteStandbySwipeTests extraction-time check skipped under \(TestEnvironment.sanitizerName)")
+            } else {
+                XCTAssertLessThan(ms, TestEnvironment.scaledBudget(50))
+            }
         }
 
         @Test func testRandomCoversAlwaysYieldReadablePalettes() {

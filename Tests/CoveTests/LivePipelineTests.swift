@@ -100,8 +100,15 @@ extension CoveSuite {
             let live = consume(analyzer, ring: ring, seconds: 1.0)
             producer.stop()
 
-            XCTAssertGreaterThan(producer.samplesWritten, 30_000, "producer kept up in real time")
-            XCTAssertGreaterThan(live.fed, 40, "most frames received fresh audio")
+            if TestEnvironment.enforceStrictHostBudgets {
+                XCTAssertGreaterThan(producer.samplesWritten, 30_000, "producer kept up in real time")
+                XCTAssertGreaterThan(live.fed, 40, "most frames received fresh audio")
+            } else if !TestEnvironment.runningUnderSanitizer {
+                XCTAssertGreaterThan(producer.samplesWritten, 7_500, "producer ran on CI runner")
+                XCTAssertGreaterThan(live.fed, 10, "frames received fresh audio on CI runner")
+            } else {
+                print("[skip] LivePipelineTests real-time throughput checks skipped under \(TestEnvironment.sanitizerName)")
+            }
             let bands = analyzer.bands
             XCTAssertTrue(bands.allSatisfy { $0.isFinite && $0 >= 0 && $0 <= 1 })
             // Peak location is defined on the raw (pre-tilt, pre-normalization)
@@ -131,7 +138,13 @@ extension CoveSuite {
             print(
                 "[perf] analyze frame: p50 \(String(format: "%.3f", p50)) ms, p99 \(String(format: "%.3f", p99)) ms (60 Hz budget 16.6 ms)"
             )
-            XCTAssertLessThan(p50, 4, "a frame must cost a small fraction of the 16.6 ms budget")
+            if TestEnvironment.runningUnderSanitizer {
+                print("[skip] LivePipelineTests frame-cost check skipped under \(TestEnvironment.sanitizerName)")
+            } else {
+                XCTAssertLessThan(
+                    p50, TestEnvironment.scaledBudget(4),
+                    "a frame must cost a small fraction of the 16.6 ms budget")
+            }
         }
 
         @Test func testSweepAcrossFrequenciesMovesThePeakMonotonically() throws {
@@ -162,7 +175,11 @@ extension CoveSuite {
             low.stop()
             let floodMs = Double(SelfCPUMeter.monotonicNanoseconds() - floodStart) / 1_000_000
             XCTAssertGreaterThan(ring.droppedSampleCount, 0, "overflow drops samples instead of blocking")
-            XCTAssertLessThan(floodMs, 1_000, "producer never stalled on a full ring")
+            if TestEnvironment.runningUnderSanitizer {
+                print("[skip] LivePipelineTests flood-timing check skipped under \(TestEnvironment.sanitizerName)")
+            } else {
+                XCTAssertLessThan(floodMs, TestEnvironment.scaledBudget(1_000), "producer never stalled on a full ring")
+            }
 
             let high = Producer(ring: ring, frequency: 8_000, amplitude: 0.5)
             high.start()

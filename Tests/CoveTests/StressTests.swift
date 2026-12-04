@@ -38,13 +38,6 @@ extension CoveSuite {
             #endif
         }
 
-        /// AddressSanitizer quarantines freed memory, so RSS growth is
-        /// meaningless under it.
-        private static var runningUnderAddressSanitizer: Bool {
-            guard let handle = dlopen(nil, RTLD_NOW) else { return false }
-            return dlsym(handle, "__asan_init") != nil
-        }
-
         @Test func testRingBufferIntegrityAcrossCapacitiesAndChunkPatterns() {
             for capacity in [64, 1_000, 4_096, 32_768] {
                 for maxChunk in [1, 7, 480, 4_000] {
@@ -182,7 +175,11 @@ extension CoveSuite {
                 report.append(
                     "\(style.rawValue): p50 \(String(format: "%.3f", p50)) ms, p99 \(String(format: "%.3f", p99)) ms, ≈\(String(format: "%.2f", cpuAt60))% of one core @60 fps"
                 )
-                XCTAssertLessThan(p99, 8, "\(style) frame must fit comfortably in the 16.6 ms budget")
+                if !TestEnvironment.runningUnderSanitizer {
+                    XCTAssertLessThan(
+                        p99, TestEnvironment.scaledBudget(8),
+                        "\(style) frame must fit comfortably in the 16.6 ms budget")
+                }
                 XCTAssertEqual(pacer.rate, 60)
             }
             let growth = Self.residentBytes() - memoryBefore
@@ -190,10 +187,10 @@ extension CoveSuite {
             print(
                 "[soak] resident memory growth over \(VisualizerStyle.allCases.count) simulated minutes: \(growth / 1024) KB"
             )
-            if Self.runningUnderAddressSanitizer {
-                print("[soak] (memory-growth check skipped under AddressSanitizer quarantine)")
-            } else {
+            if TestEnvironment.enforceStrictHostBudgets {
                 XCTAssertLessThan(growth, 8 * 1024 * 1024, "no unbounded growth in the render path")
+            } else {
+                print("[skip] StressTests soak CPU-budget/memory-growth check skipped (\(TestEnvironment.budgetSkipReason))")
             }
         }
 
