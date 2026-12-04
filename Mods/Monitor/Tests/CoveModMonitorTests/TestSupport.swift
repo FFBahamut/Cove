@@ -1,9 +1,66 @@
 import Foundation
 import Testing
 
+#if canImport(Darwin)
+    import Darwin
+#elseif canImport(Glibc)
+    import Glibc
+#endif
+
 // The Command Line Tools ship Swift Testing but not XCTest, so the suites run
 // on Swift Testing. The XCTAssert-style helpers below keep the test bodies
 // readable and report failures as issues at the caller's line.
+
+/// Shared environment detection for CPU, timing, memory, and VM-size tests.
+enum TestEnvironment {
+    static var runningUnderThreadSanitizer: Bool {
+        guard let handle = dlopen(nil, RTLD_NOW) else { return false }
+        return dlsym(handle, "__tsan_init") != nil
+    }
+
+    static var runningUnderAddressSanitizer: Bool {
+        guard let handle = dlopen(nil, RTLD_NOW) else { return false }
+        return dlsym(handle, "__asan_init") != nil
+    }
+
+    static var runningUnderSanitizer: Bool {
+        runningUnderThreadSanitizer || runningUnderAddressSanitizer
+    }
+
+    static var sanitizerName: String {
+        if runningUnderThreadSanitizer && runningUnderAddressSanitizer { return "TSan+ASan" }
+        if runningUnderThreadSanitizer { return "ThreadSanitizer" }
+        if runningUnderAddressSanitizer { return "AddressSanitizer" }
+        return "sanitizer"
+    }
+
+    static var isCI: Bool {
+        ProcessInfo.processInfo.environment["GITHUB_ACTIONS"] != nil
+    }
+
+    static var explicitPerfTests: Bool {
+        ProcessInfo.processInfo.environment["COVE_PERF_TESTS"] == "1"
+    }
+
+    /// Documented 8x multiplier for CPU and wall-clock budgets on shared
+    /// virtualized GitHub Actions runners (`macos-15` / `macos-15-intel`,
+    /// where `--enable-code-coverage` and VM preemption slow tight loops).
+    static let ciBudgetFactor: Double = 8.0
+
+    static var enforceStrictHostBudgets: Bool {
+        !runningUnderSanitizer && (!isCI || explicitPerfTests)
+    }
+
+    static var budgetSkipReason: String {
+        runningUnderSanitizer
+            ? "\(sanitizerName) instrumentation adds 3-10x overhead / shadow memory"
+            : "GITHUB_ACTIONS shared VM contention (set COVE_PERF_TESTS=1 to enforce)"
+    }
+
+    static func scaledBudget(_ localBudget: Double) -> Double {
+        (isCI && !explicitPerfTests) ? localBudget * ciBudgetFactor : localBudget
+    }
+}
 
 /// Parent of every suite. Several tests measure the whole process (CPU
 /// budget, memory growth, VM size), so everything runs one test at a time,

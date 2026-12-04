@@ -36,6 +36,17 @@ record() {   # record <name> <status: PASS|FAIL|SKIP> [detail]
     return 0
 }
 
+print_failure_details() { # print_failure_details <logfile> [display-path]
+    local logfile="$1"
+    local label="${2:-${logfile}}"
+    local matches
+    matches="$(LC_ALL=C grep -anE -C 2 "✘|Issue recorded|recorded an issue|error:|failed after" "${logfile}" 2>/dev/null | head -n 80 || true)"
+    if [[ -n "${matches}" ]]; then
+        echo "    ${RED}Matching failure lines in ${label}:${RESET}"
+        printf '%s\n' "${matches}" | sed 's/^/      /'
+    fi
+}
+
 run_step() { # run_step <name> <logfile> <command...>
     local name="$1" log="$2"
     shift 2
@@ -55,6 +66,11 @@ run_step() { # run_step <name> <logfile> <command...>
         echo "    ${GREEN}PASS${RESET}"
         record "${name}" PASS
     else
+        case "${log}" in
+            test.log|tsan.log|asan.log)
+                print_failure_details "${LOG_DIR}/${log}" "${LOG_DIR}/${log}"
+                ;;
+        esac
         echo "    ${RED}FAIL${RESET} (last lines of ${LOG_DIR}/${log}):"
         tail -n 25 "${LOG_DIR}/${log}" | sed 's/^/      /'
         record "${name}" FAIL "see ${LOG_DIR}/${log}"
@@ -102,6 +118,11 @@ else
 fi
 
 # --- 2. Tests with coverage --------------------------------------------------
+# Enforce strict CPU/memory/timing perf assertions on local runs while letting
+# shared CI runners scale or skip host-contention checks unless opted in.
+if [[ -z "${GITHUB_ACTIONS:-}" ]]; then
+    export COVE_PERF_TESTS="${COVE_PERF_TESTS:-1}"
+fi
 # The tests use Swift Testing, which (unlike XCTest) ships with the Command
 # Line Tools. Tools/test.sh is `swift test` plus, with the Command Line Tools,
 # the path to Swift Testing's macros, which Swift 6.4 there doesn't always find.

@@ -77,11 +77,6 @@ enum Harness {
         return user + system
     }
 
-    static var underSanitizer: Bool {
-        guard let handle = dlopen(nil, RTLD_NOW) else { return false }
-        return dlsym(handle, "__asan_init") != nil || dlsym(handle, "__tsan_init") != nil
-    }
-
     static func format(_ value: Float) -> String { String(format: "%.6f", Double(value)) }
     static func format(_ value: Double) -> String { String(format: "%.6f", value) }
 }
@@ -663,10 +658,12 @@ extension CoveSuite {
             report.append("cpu_us " + cpuPerFrame.map { String(format: "%.3f", $0 * 1e6) }.joined(separator: " "))
             Harness.write("soak.txt", report.joined(separator: "\n") + "\n")
             print("[soak] " + report.prefix(5).joined(separator: ", "))
-            if !Harness.underSanitizer {
+            if TestEnvironment.enforceStrictHostBudgets {
                 XCTAssertLessThan(growth, 0.05, "memory grew \(growth * 100) %")
                 // Short runs are dominated by noise; the CPU trend is judged on real soaks.
                 if seconds >= 60 { XCTAssertLessThan(late, early * 1.15 + 2e-6, "CPU per frame climbed") }
+            } else {
+                print("[skip] ComparisonHarness soak memory/CPU-trend check skipped (\(TestEnvironment.budgetSkipReason))")
             }
         }
 
