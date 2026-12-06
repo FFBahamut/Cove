@@ -1,11 +1,15 @@
 <p align="center">
-  <img src="docs/images/logo.png" width="128" alt="Cove app icon: a gradient C with a sound wave">
+  <a href="https://ffbahamut.github.io"><img src="docs/images/logo.png" width="128" alt="Cove app icon: a gradient C with a sound wave"></a>
 </p>
 
 <h1 align="center">Cove</h1>
 
 <p align="center">
   <strong>A music island for the Mac's menu bar: cover art, a live Metal visualizer, and synced lyrics under the menu bar or the notch.</strong>
+</p>
+
+<p align="center">
+  <a href="https://ffbahamut.github.io"><strong>Website</strong></a> · <a href="https://github.com/FFBahamut/Cove/releases/latest"><strong>Download the latest release</strong></a>
 </p>
 
 <p align="center">
