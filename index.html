@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cove: a music island for the Mac notch</title>
+  <meta name="description" content="Cove turns the space around your Mac's notch into a music island with cover art, a live Metal visualizer and synced lyrics. Native Swift, macOS 14+, MIT licensed.">
+  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://ffbahamut.github.io/Cove/">
+  <meta property="og:url" content="https://ffbahamut.github.io/Cove/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cove">
+  <meta property="og:title" content="Cove: a music island for the Mac notch">
+  <meta property="og:description" content="Cover art, a live Metal visualizer and synced lyrics, right around your notch. Native Swift, macOS 14+, MIT.">
+  <meta property="og:image" content="https://ffbahamut.github.io/Cove/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cove island under a Mac menu bar, showing cover art, a visualizer and a lyric line.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cove: a music island for the Mac notch">
+  <meta name="twitter:description" content="Cover art, a live Metal visualizer and synced lyrics, right around your notch.">
+  <meta name="twitter:image" content="https://ffbahamut.github.io/Cove/assets/og-image.jpg">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/island.js">
+  <link rel="modulepreload" href="js/hero-fx.js">
+  <script type="module" src="js/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Cove",
+    "description": "A music island for the Mac notch: cover art, a live Metal visualizer and synced lyrics.",
+    "operatingSystem": "macOS 14 or later",
+    "applicationCategory": "MultimediaApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/FFBahamut/Cove"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav-in">
+      <a class="brand" href="#top" aria-label="Cove, back to top">
+        <img src="assets/icon-256.png" alt="" width="28" height="28">
+        <span>Cove</span>
+      </a>
+      <span class="badge" data-version-badge>Coming soon</span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr">Menu</span><i aria-hidden="true"></i>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#looks">Looks</a>
+        <a href="#mods">Mods</a>
+        <a href="#install">Install</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="link-gh" href="https://github.com/FFBahamut/Cove" data-link="repo" rel="noopener">GitHub</a>
+        <a class="btn btn-sm" href="https://github.com/FFBahamut/Cove/releases/latest" data-download rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1 HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <p class="eyebrow">macOS 14+ · Swift · Metal</p>
+        <h1 id="hero-title" class="h-reveal"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">notch,</span><br><span class="grad"><span class="w" style="--i:2">now</span> <span class="w" style="--i:3">playing.</span></span></h1>
+        <p class="lede">Cove turns the space around the notch into a music island: cover art, a live Metal visualizer and synced lyrics, right under the menu bar.</p>
+        <div class="cta-row">
+          <a class="btn btn-lg" href="https://github.com/FFBahamut/Cove/releases/latest" data-download rel="noopener">
+            <span>Download for Mac</span><small class="soon-tag" data-when-soon>Coming soon</small>
+          </a>
+          <a class="btn btn-lg btn-ghost" href="https://github.com/FFBahamut/Cove" data-link="repo" rel="noopener">View on GitHub</a>
+        </div>
+        <p class="hero-note" data-when-soon>The first release is on its way. Watch the repository on GitHub to hear when it lands.</p>
+        <p class="hero-note" data-when-released hidden>Version <span data-version>2.3.9</span> · Apple Silicon and Intel · Open source under MIT</p>
+        <div class="hero-scene" id="hero-scene" aria-hidden="true"></div>
+        <ul class="stats" aria-label="Cove at a glance">
+          <li><b>4</b><span>visualizer styles</span></li>
+          <li><b>8</b><span>colour themes</span></li>
+          <li><b>5</b><span>optional mods</span></li>
+          <li><b>0</b><span>telemetry</span></li>
+          <li><b>MIT</b><span>licensed</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 LIVE DEMO -->
+    <section class="section demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Live demo</p>
+          <h2 id="demo-title">Play with the island.</h2>
+          <p>Open it, resize it, restyle it. Pick a theme and the whole page follows.</p>
+        </header>
+        <div class="demo-grid">
+          <figure class="demo-stage">
+            <div id="demo-scene" class="scene-main"></div>
+            <noscript><p class="noscript">The live demo needs JavaScript.</p></noscript>
+            <figcaption class="demo-caption">Interactive demo with simulated audio. The real app uses your Mac's system audio.</figcaption>
+            <div class="demo-hint"><span>Click the island or press <kbd>⌥</kbd> <kbd>N</kbd> to open and close it.</span>
+              <button class="btn-pause" type="button" id="pause-all" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="i-play" d="M7 4v16l13-8z"/></svg>
+                <span>Pause animation</span>
+              </button>
+            </div>
+          </figure>
+
+          <div class="panel" role="group" aria-label="Demo controls">
+            <div class="ctl">
+              <span class="ctl-l" id="l-view">Island</span>
+              <div class="seg" role="radiogroup" aria-labelledby="l-view" data-key="view">
+                <button type="button" role="radio" data-value="closed">Closed capsule</button>
+                <button type="button" role="radio" data-value="open">Open island</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-l" id="l-size">Size</span>
+              <div class="seg" role="radiogroup" aria-labelledby="l-size" data-key="size">
+                <button type="button" role="radio" data-value="large">Large</button>
+                <button type="button" role="radio" data-value="standard">Standard</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-l" id="l-layout">Layout</span>
+              <div class="seg" role="radiogroup" aria-labelledby="l-layout" data-key="layout">
+                <button type="button" role="radio" data-value="immersive">Immersive</button>
+                <button type="button" role="radio" data-value="classic">Classic</button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-l" id="l-capsule">Capsule shows</span>
+              <div class="seg seg-wrap" role="radiogroup" aria-labelledby="l-capsule" data-key="capsule" data-fill="capsules"></div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-l" id="l-style">Visualizer</span>
+              <div class="seg seg-wrap" role="radiogroup" aria-labelledby="l-style" data-key="style" data-fill="styles"></div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-l" id="l-theme">Theme <em data-name="theme"></em></span>
+              <div class="swatches" role="radiogroup" aria-labelledby="l-theme" data-key="theme" data-fill="themes"></div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-l" id="l-bg">Background <em data-name="bg"></em></span>
+              <div class="swatches" role="radiogroup" aria-labelledby="l-bg" data-key="bg" data-fill="backgrounds"></div>
+            </div>
+            <div class="ctl">
+              <span class="ctl-l" id="l-mods">Mods</span>
+              <div class="toggles" role="group" aria-labelledby="l-mods" data-fill="mod-toggles"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 WHAT IT DOES -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">What it does</p>
+          <h2 id="features-title">Small island. Big stage.</h2>
+          <p>Everything you want from the song that's playing, without leaving what you're doing.</p>
+        </header>
+        <div class="bento">
+          <article class="card card-wide">
+            <div class="card-art bars-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>Visualizer</h3>
+            <p>A live visualizer drawn with Metal. Four styles: Bars, Mirror, Wave and LED Meter. Eight colour themes, one of them taken from the album art.</p>
+          </article>
+          <article class="card">
+            <div class="card-art lyric-art" aria-hidden="true"><span>line by line</span><b>in time with the song</b></div>
+            <h3>Synced lyrics</h3>
+            <p>Lyrics from LRCLIB, lit line by line. Adjust the timing for any song. No synced lyrics? Cove falls back to Apple Music's plain lyrics.</p>
+          </article>
+          <article class="card">
+            <h3>Notch island and placements</h3>
+            <p>Attach it to the notch, or float it under the menu bar on the display you choose. Drag it to a side edge and it stands upright.</p>
+            <ul class="facts">
+              <li>Open island: Immersive or Classic, Large or Standard</li>
+              <li>Closed capsule: Album + Visualizer, Visualizer, Lyrics, or Album + Lyrics</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Controls</h3>
+            <p>Hover to expand. <kbd>⌥</kbd> <kbd>N</kbd> opens, pins or closes. Swipe for the next track, scroll for volume, drag the progress bar to seek.</p>
+          </article>
+          <article class="card">
+            <h3>Sources</h3>
+            <p>Spotify, Apple Music, and media tabs in your browser.</p>
+            <ul class="pills" aria-label="Supported browsers">
+              <li>Safari</li><li>Chrome</li><li>Arc</li><li>Brave</li><li>Edge</li><li>Vivaldi</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 SHOWCASE -->
+    <section class="section" id="showcase" aria-labelledby="showcase-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Showcase</p>
+          <h2 id="showcase-title">See it on the Mac.</h2>
+        </header>
+        <div class="show">
+          <div class="tabs" role="tablist" aria-label="Showcase videos" data-fill="tabs"></div>
+          <div class="show-panels" data-fill="panels"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 LOOKS -->
+    <section class="section" id="looks" aria-labelledby="looks-title">
+      <div class="wrap looks">
+        <div>
+          <header class="sec-head sec-head-left">
+            <p class="kicker">Looks</p>
+            <h2 id="looks-title">Eight themes. Seven backgrounds.</h2>
+            <p>Mix a colour theme with an island background. Every pick updates the demo and the island here.</p>
+          </header>
+          <h3 class="sw-h" id="lk-theme">Colour themes</h3>
+          <div class="swatches swatches-big" role="radiogroup" aria-labelledby="lk-theme" data-key="theme" data-fill="themes" data-labels></div>
+          <h3 class="sw-h" id="lk-bg">Island backgrounds</h3>
+          <div class="swatches swatches-big" role="radiogroup" aria-labelledby="lk-bg" data-key="bg" data-fill="backgrounds" data-labels></div>
+        </div>
+        <div class="side-scene" id="looks-scene" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 6 MODS -->
+    <section class="section" id="mods" aria-labelledby="mods-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Mods</p>
+          <h2 id="mods-title">Add only what you want.</h2>
+          <p>Mods are optional. Switch one on and watch it appear in the island.</p>
+        </header>
+        <div class="mods-grid" data-fill="mod-cards"></div>
+        <div class="side-scene side-scene-wide" id="mods-scene" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 7 HOW IT WORKS -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">Native from top to bottom.</h2>
+        </header>
+        <ol class="flow" aria-label="How sound becomes a visualizer">
+          <li><b>System audio</b><span>captured on your Mac</span></li>
+          <li><b>Processed locally</b><span>on your Mac</span></li>
+          <li><b>Metal</b><span>draws the visualizer</span></li>
+          <li><b>The island</b><span>cover art, lyrics, controls</span></li>
+        </ol>
+        <div class="how-grid">
+          <div class="how"><h3>Swift 6</h3><p>A native Mac app, written in Swift.</p></div>
+          <div class="how"><h3>Metal</h3><p>The visualizer is drawn on the GPU with Metal.</p></div>
+          <div class="how"><h3>Local audio</h3><p>Audio is captured and processed on your Mac to drive the visualizer.</p></div>
+          <div class="how"><h3>Rests when quiet</h3><p>Rendering pauses when the island is closed and silent. The capsule hides after 5 seconds idle by default.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 INSTALL -->
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Install</p>
+          <h2 id="install-title">Three steps.</h2>
+          <p data-when-soon>The first release is coming soon. These steps apply as soon as it's out.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="n" aria-hidden="true">1</span>
+            <h3>Download</h3>
+            <p>Get <code data-zip>Cove-&lt;version&gt;.zip</code> from <a href="https://github.com/FFBahamut/Cove/releases/latest" data-download rel="noopener">GitHub Releases</a>.</p>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">2</span>
+            <h3>Move</h3>
+            <p>Unzip it and drag <b>Cove.app</b> to your Applications folder.</p>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">3</span>
+            <h3>Open</h3>
+            <p><b>macOS 14:</b> Control-click Cove and choose Open.</p>
+            <p><b>macOS 15 and later:</b> double-click, dismiss the notice, then go to System Settings › Privacy &amp; Security and click Open Anyway.</p>
+          </li>
+        </ol>
+
+        <div class="note">
+          <h3>Why the extra step?</h3>
+          <p>Cove releases are ad-hoc signed, not notarized, so macOS asks you to confirm the first launch.</p>
+          <p>If macOS says Cove is damaged, run this in Terminal:</p>
+          <div class="code">
+            <code id="xattr-cmd">xattr -dr com.apple.quarantine /Applications/Cove.app</code>
+            <button class="copy" type="button" data-copy="#xattr-cmd" aria-label="Copy the command">Copy</button>
+          </div>
+          <p class="copy-status sr" role="status" aria-live="polite"></p>
+        </div>
+
+        <h3 class="table-h">Permissions</h3>
+        <div class="table-wrap">
+          <table class="perm">
+            <thead><tr><th scope="col">Permission</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">System Audio Recording<br><small>macOS 14.2 and later. On 14.0–14.1: Screen Recording.</small></th><td>The visualizer. Audio is processed locally.</td></tr>
+              <tr><th scope="row">Automation</th><td>Track info and playback controls.</td></tr>
+              <tr><th scope="row">Accessibility</th><td>Optional.</td></tr>
+              <tr><th scope="row">Calendars</th><td>The Calendar mod only.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 CONTROLS, PRIVACY, FAQ -->
+    <section class="section" id="controls" aria-labelledby="controls-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Controls</p>
+          <h2 id="controls-title">Cheat sheet.</h2>
+        </header>
+        <dl class="keys">
+          <div><dt><kbd>⌥</kbd> <kbd>N</kbd></dt><dd>Open, pin or close the island</dd></div>
+          <div><dt>Hover</dt><dd>Expand the island</dd></div>
+          <div><dt>Two-finger swipe or drag</dt><dd>Next or previous track</dd></div>
+          <div><dt>Vertical scroll</dt><dd>System volume</dd></div>
+          <div><dt>Click or drag the progress bar</dt><dd>Seek</dd></div>
+          <div><dt>Drag the header</dt><dd>Move the floating island</dd></div>
+          <div><dt><kbd>⌘</kbd> <kbd>,</kbd></dt><dd>Open Settings</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy">
+        <header class="sec-head sec-head-left">
+          <p class="kicker">Privacy</p>
+          <h2 id="privacy-title">Nothing to track.</h2>
+          <p>No analytics. No crash reporting. No accounts. No telemetry.</p>
+        </header>
+        <ul class="priv">
+          <li><h3>Audio stays local</h3><p>The visualizer's audio is processed on your Mac.</p></li>
+          <li><h3>Lyrics lookups</h3><p>With lyrics on, the song's title, artist, album and duration go to <a href="https://lrclib.net" rel="noopener">lrclib.net</a> to find its lyrics.</p></li>
+          <li><h3>Artwork</h3><p>Cover art comes from the player's own URL.</p></li>
+          <li><h3>Open source</h3><p>MIT licensed. Every line is on <a href="https://github.com/FFBahamut/Cove" data-link="repo" rel="noopener">GitHub</a>.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <header class="sec-head">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Questions, answered.</h2>
+        </header>
+        <details><summary>Does my Mac need a notch?</summary><p>No. Cove can attach to the notch or float under the menu bar on the display you choose.</p></details>
+        <details><summary>Which Macs does it run on?</summary><p>Macs with macOS 14 or later, on Apple Silicon and Intel.</p></details>
+        <details><summary>Which players does it work with?</summary><p>Spotify, Apple Music, and media tabs in Safari, Chrome, Arc, Brave, Edge and Vivaldi.</p></details>
+        <details><summary>Why does macOS ask before the first launch?</summary><p>Releases are ad-hoc signed, not notarized. Follow step 3 under <a href="#install">Install</a> once, and Cove opens normally after that.</p></details>
+        <details><summary>Does Cove send my audio anywhere?</summary><p>Audio for the visualizer is processed locally. Cove has no analytics, crash reporting, accounts or telemetry.</p></details>
+        <details><summary>Where do the lyrics come from?</summary><p>From LRCLIB. If a song has no synced lyrics there, Cove falls back to Apple Music's plain lyrics. You can adjust the timing per song.</p></details>
+        <details><summary>What happens when nothing is playing?</summary><p>Rendering pauses when the island is closed and silent, and the capsule hides after 5 seconds idle by default.</p></details>
+        <details><summary>What are mods?</summary><p>Optional extras: Monitor, Shelf, Alerts, Timer and Calendar. See <a href="#mods">Mods</a>.</p></details>
+        <details><summary>What's the license?</summary><p>MIT. The source is on <a href="https://github.com/FFBahamut/Cove" data-link="repo" rel="noopener">GitHub</a>.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="assets/icon-256.png" alt="Cove app icon" width="40" height="40" loading="lazy">
+        <div><b>Cove</b><span>A music island for the Mac notch.</span></div>
+      </div>
+      <nav aria-label="Project links" class="foot-links">
+        <a href="https://github.com/FFBahamut/Cove" data-link="repo" rel="noopener">GitHub</a>
+        <a href="https://github.com/FFBahamut/Cove/releases/latest" data-link="releases" rel="noopener">Releases</a>
+        <a href="https://github.com/FFBahamut/Cove/issues" data-link="issues" rel="noopener">Issues</a>
+        <a href="https://github.com/FFBahamut/Cove/blob/main/LICENSE" data-link="license" rel="noopener">License</a>
+      </nav>
+      <p class="foot-small">MIT licensed. Mac, macOS, Spotify and other product names are trademarks of their owners.</p>
+    </div>
+  </footer>
+</body>
+</html>
