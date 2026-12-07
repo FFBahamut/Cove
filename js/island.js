@@ -88,13 +88,13 @@ function rrect(ctx, x, y, w, h, r) {
   else ctx.fillRect(x, y, w, h);
 }
 
-export function drawVisualizer(ctx, w, h, levels, style, stops, compact) {
+export function drawVisualizer(ctx, w, h, levels, style, stops, compact, count = 0) {
   ctx.clearRect(0, 0, w, h);
   if (w < 2 || h < 2) return;
   const unit = Math.max(1, w / 300);
   if (compact) levels = Array.from(levels, (l) => Math.min(1, l * 1.35));
   if (style === "wave") {
-    const n = compact ? 14 : 36;
+    const n = count ? Math.max(4, count * 2) : compact ? 14 : 36;
     const v = resample(levels, n);
     const step = w / (n - 1);
     const pts = v.map((l, i) => [i * step, h - Math.max(0.04, l) * h * 0.92]);
@@ -124,7 +124,7 @@ export function drawVisualizer(ctx, w, h, levels, style, stops, compact) {
     ctx.stroke();
     return;
   }
-  const n = compact ? (style === "led" ? 7 : 9) : Math.max(16, Math.min(40, Math.round(w / (style === "led" ? 11 : 8))));
+  const n = count || (compact ? (style === "led" ? 7 : 9) : Math.max(16, Math.min(40, Math.round(w / (style === "led" ? 11 : 8)))));
   const v = resample(levels, n);
   const gap = Math.max(1, (w / n) * 0.28);
   const bw = (w - gap * (n - 1)) / n;
@@ -489,7 +489,36 @@ export class Island {
     const c = this.canvas;
     if (!c.parentNode) return;
     const compact = this.state.view !== "open";
-    drawVisualizer(this.ctx, c.width, c.height, this.signal.levels, this.state.style, themeStops(this.state.theme), compact);
+    const stops = themeStops(this.state.theme);
+    if (compact && this.state.capsule === "viz") { this.drawWings(stops); return; }
+    drawVisualizer(this.ctx, c.width, c.height, this.signal.levels, this.state.style, stops, compact);
+  }
+
+  /** Visualizer-only capsule: bars on both sides of the notch, mirrored, never under it. */
+  drawWings(stops) {
+    const c = this.canvas, ctx = this.ctx, host = c.parentNode;
+    ctx.clearRect(0, 0, c.width, c.height);
+    const hw = host.clientWidth, iw = this.el.isl.clientWidth;
+    if (!hw || !iw) return;
+    const k = c.width / hw;
+    const x0 = host.offsetLeft;
+    const notchL = (iw - NOTCH) / 2 - x0 - 8;
+    const notchR = (iw + NOTCH) / 2 - x0 + 8;
+    const levels = this.signal.levels;
+    const wings = [
+      [0, notchL, Array.from(levels).reverse(), [...stops].reverse()],
+      [notchR, hw, levels, stops],
+    ];
+    for (const [a, b, lv, st] of wings) {
+      const ww = b - a;
+      if (ww < 18) continue;
+      const n = Math.max(3, Math.round(ww / 8));
+      const px = Math.round(a * k);
+      ctx.save();
+      ctx.translate(px, 0);
+      drawVisualizer(ctx, Math.round(b * k) - px, c.height, lv, this.state.style, st, true, n);
+      ctx.restore();
+    }
   }
 
   drawLyrics(t, still) {

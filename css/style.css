@@ -103,7 +103,8 @@ kbd {
 .nav-links a:hover { color: var(--text); background: var(--surface); }
 .nav-links a[aria-current] { color: var(--text); }
 .nav-cta { display: flex; align-items: center; gap: 6px; }
-.link-gh { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); text-decoration: none; font-size: 15px; border-radius: 10px; }
+.link-gh { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; color: var(--muted); text-decoration: none; border-radius: 10px; transition: color .15s, background-color .15s; }
+.link-gh svg { display: block; }
 .link-gh:hover { color: var(--text); background: var(--surface); }
 .nav-toggle {
   display: none; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--line-2); border-radius: 12px;
@@ -131,12 +132,13 @@ kbd {
   .nav-cta { order: 3; }
 }
 @media (max-width: 560px) {
-  .link-gh { display: none; }
+  .link-gh { min-width: 40px; padding: 0 8px; }
   .nav-in { gap: 8px; }
   .badge { font-size: 11px; padding: 3px 8px; }
 }
 @media (max-width: 380px) {
   .brand span { display: none; }
+  .link-gh { display: none; }
 }
 
 /* ---------- Sections ---------- */
