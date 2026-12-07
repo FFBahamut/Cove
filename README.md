@@ -19,9 +19,21 @@
   <a href="https://github.com/FFBahamut/Cove/actions/workflows/macos.yml"><img src="https://github.com/FFBahamut/Cove/actions/workflows/macos.yml/badge.svg" alt="CI"></a>
 </p>
 
+<p align="center">
+  <a href="https://ffbahamut.github.io/Cove/"><img src="docs/images/readme/banner.svg" width="100%" alt="The Cove island open under the notch: cover art, a lyric line filling in, and a live visualizer. Demo track and lyrics."></a>
+</p>
+
 ## What it is
 
 Cove floats a small capsule just below the menu bar or attaches it to the MacBook notch. While audio plays, the capsule displays cover art, a live audio visualizer, synced lyrics, and a subtle pulse on the beat. Hover over it or press **Option-N** to open the full player.
+
+<p align="center">
+  <img src="docs/images/readme/feature-visualizer.svg" width="49%" alt="Live Metal visualizer: Bars, Mirror, Wave or LED Meter, in eight colour themes, one of them taken from the album art.">
+  <img src="docs/images/readme/feature-lyrics.svg" width="49%" alt="Synced lyrics: from LRCLIB, lit line by line. Adjust the timing for any song. Falls back to Apple Music lyrics.">
+  <br>
+  <img src="docs/images/readme/feature-island.svg" width="49%" alt="At the notch or floating: four capsule modes. Opens Immersive or Classic, Large or Standard. Drag it to a side edge to stand it up.">
+  <img src="docs/images/readme/feature-mods.svg" width="49%" alt="Optional mods: Monitor, Shelf, Alerts, Timer and Calendar. Build in only the ones you want.">
+</p>
 
 **Cove Music** is the core app. Optional extras (Monitor, Shelf, Alerts, Timer, Calendar) live in [`Mods/`](Mods) and are compiled in only if you pass `--with` when building.
 
@@ -202,6 +214,10 @@ To add an external mod archive (`Cove-Mod-<Name>.zip`), run:
 See [`Mods/README.md`](Mods/README.md) for the host API (`CoveMod`).
 
 ## Privacy
+
+<p align="center">
+  <img src="docs/images/readme/privacy.svg" width="100%" alt="Privacy: no analytics, crash reporting, accounts or telemetry. Audio is processed on your Mac. With lyrics on, only the title, artist, album and duration go to lrclib.net.">
+</p>
 
 Cove has no analytics, crash reporting, accounts, or telemetry.
 
