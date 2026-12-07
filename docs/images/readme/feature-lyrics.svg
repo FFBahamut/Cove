@@ -13,11 +13,12 @@
 @keyframes b{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
 .pulse{animation:p 2.2s ease-in-out infinite}@keyframes p{0%,100%{opacity:.35}50%{opacity:.9}}
 .sweep{animation:s 6s linear infinite}@keyframes s{0%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
-@media (prefers-reduced-motion: reduce){.bar,.pulse,.sweep{animation:none}}
+@keyframes w1k{0%,7%{fill-opacity:.35}10%,94%{fill-opacity:1}100%{fill-opacity:.35}}.w1{animation:w1k 6s linear infinite}@keyframes w2k{0%,27%{fill-opacity:.35}30%,94%{fill-opacity:1}100%{fill-opacity:.35}}.w2{animation:w2k 6s linear infinite}@keyframes w3k{0%,49%{fill-opacity:.35}52%,94%{fill-opacity:1}100%{fill-opacity:.35}}.w3{animation:w3k 6s linear infinite}@keyframes w4k{0%,69%{fill-opacity:.35}72%,94%{fill-opacity:1}100%{fill-opacity:.35}}.w4{animation:w4k 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.bar,.pulse,.sweep,.w1,.w2,.w3,.w4{animation:none}}
 </style><rect x="1" y="1" width="438" height="198" rx="22" fill="url(#f1bg)"/><g clip-path="url(#f1clip)"><ellipse cx="396" cy="0" rx="170" ry="90" fill="#ff5fa2" opacity="0.22" filter="url(#f1blur)"/><ellipse cx="0" cy="200" rx="160" ry="80" fill="#a66bff" opacity="0.12" filter="url(#f1blur)"/></g><rect x="1" y="1" width="438" height="198" rx="22" fill="none" stroke="url(#f1edge)" stroke-width="1.5"/>
 <text x="28" y="42" class="eb">02 / LYRICS</text>
 <text x="27" y="80" class="t" font-size="23" font-weight="800" letter-spacing="-.4">Synced lyrics</text>
 <text x="28" y="110" class="m" font-size="14">From LRCLIB, lit line by line.</text><text x="28" y="131" class="m" font-size="14">Adjust the timing for any song.</text><text x="28" y="152" class="m" font-size="14">Falls back to Apple Music lyrics.</text>
 <g transform="translate(300,40)"><text class="m" font-size="10.5" opacity=".55">line by line</text>
-<text y="24" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#fff">in time <tspan fill-opacity=".5">with it</tspan></text>
+<text y="24" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#fff"><tspan class="w1" fill-opacity="1">in</tspan> <tspan class="w2" fill-opacity="1">time</tspan> <tspan class="w3" fill-opacity="0.35">with</tspan> <tspan class="w4" fill-opacity="0.35">it</tspan></text>
 <rect y="34" width="110" height="3" rx="1.5" fill="url(#f1g)" class="sweep" style="transform-box:fill-box;transform-origin:0 50%"/></g></svg>
