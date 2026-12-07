@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ffbahamut.github.io"><img src="docs/images/logo.png" width="128" alt="Cove app icon: a gradient C with a sound wave"></a>
+  <a href="https://ffbahamut.github.io/Cove/"><img src="docs/images/logo.png" width="128" alt="Cove app icon: a gradient C with a sound wave"></a>
 </p>
 
 <h1 align="center">Cove</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ffbahamut.github.io"><strong>Website</strong></a> · <a href="https://github.com/FFBahamut/Cove/releases/latest"><strong>Download the latest release</strong></a>
+  <a href="https://ffbahamut.github.io/Cove/"><strong>Website</strong></a> · <a href="https://github.com/FFBahamut/Cove/releases/latest"><strong>Download the latest release</strong></a>
 </p>
 
 <p align="center">
