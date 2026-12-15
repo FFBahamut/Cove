@@ -182,5 +182,5 @@ visualizer palette and `accent`).
   `ModInfo.permissions` so Settings can show it, and don't ask until the
   user turns the feature on. Usage strings a base build doesn't need go in
   `build_app.sh` (see how the calendar mod adds its own).
-- Put logic in the Core target and test it there; the CI runs
-  `COVE_MODS=all swift test` (what `Tools/test.sh` runs) ten times on Apple Silicon and Intel.
+- Put logic in the Core target and test it there; CI runs `verify.sh`
+  (every test once with all mods, on Apple Silicon and Intel, plus ThreadSanitizer and AddressSanitizer on Apple Silicon).
