@@ -9,21 +9,30 @@ tags. Their dates are the dates of their commits.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-15
+
+### Added
+
+- VoiceOver accessibility labels and actions across icon-only controls, compact playback controls, and the closed capsule.
+- An **Open Island** (`⌥N`) item in the menu bar menu so the island can be opened and closed from the menu as well as the shortcut.
+- A project code of conduct (`CODE_OF_CONDUCT.md`), linked from the contributing guide.
+
 ### Changed
 
-- CI runs the test suite once per run (inside verify.sh) instead of repeating it ten more times, so checks finish much sooner.
+- Audio Diagnostics now says capture is ready but nothing was playing, instead of asking you to send a report. The report request is kept for real capture errors.
+- CI runs the test suite once per run (inside `verify.sh`) instead of repeating it ten more times, so checks finish much sooner.
 
 ## [2.3.9] - 2026-12-03
 
 ### Added
 
 - Hidden diagnostic sync logger (`COVE_SYNC_LOG=<path>`), writing anonymized 20 Hz timing CSV rows while music plays with zero work or file access when unset, plus `Tests/Harness/live_sync.sh` and `Tests/Harness/compare_sync.py`.
-- A large open island (Settings › Music › Open island size): 520 × 230 pt
-  floating, 580 pt or more wide attached (standard: 440 × 190 / 500).
-  Bigger artwork, lyrics and visualizer; the closed capsule, banners and
-  what opens and closes the island are unchanged. New installs start with
-  Large; settings from earlier versions keep Standard. On a screen too
-  small for it, the island opens at the standard size.
+- A large open island (Settings › Music › Open island size): 600 × 230 pt
+  floating, 660 pt or more wide (`max(notch + 460, 660) × (notch + 200)` pt)
+  attached (standard: 440 × 190 / 500). Bigger artwork, lyrics and visualizer;
+  the closed capsule, banners and what opens and closes the island are unchanged.
+  New installs start with Large; settings from earlier versions keep Standard.
+  On a screen too small for it, the island opens at the standard size.
 - Lyrics in the open island scale with it: base size × the player's size
   against the standard one (clamped to 0.85–1.3) × Smaller / Standard /
   Larger, held between 12 and 28 pt. The standard island's sizes are
@@ -50,7 +59,6 @@ tags. Their dates are the dates of their commits.
 
 ### Changed
 
-- Widened the Large open island (`600 × 230` pt floating, `max(notch + 460, 660) × (notch + 200)` pt attached) so the visualizer and lyrics have more horizontal room, scaling lyrics up to `1.25×` in both styles.
 - The README was rewritten: install, permissions, usage, troubleshooting and
   privacy.
 - Test and optimization reports moved to `docs/reports/`.
