@@ -9,6 +9,10 @@ tags. Their dates are the dates of their commits.
 
 ## [Unreleased]
 
+### Changed
+
+- CI runs the test suite once per run (inside verify.sh) instead of repeating it ten more times, so checks finish much sooner.
+
 ## [2.3.9] - 2026-12-03
 
 ### Added
