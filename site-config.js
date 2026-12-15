@@ -6,7 +6,7 @@ export const SITE = {
   comingSoon: false,
 
   // Version label shown in the badge and the install steps once comingSoon is false.
-  version: "2.3.9",
+  version: "2.4.0",
 
   links: {
     repo: "https://github.com/FFBahamut/Cove",
