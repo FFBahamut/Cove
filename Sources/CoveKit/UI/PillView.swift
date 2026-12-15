@@ -230,6 +230,8 @@ struct AmbientContentView: View {
             announce(title: new, previous: old)
         }
         .onDisappear { titleTask?.cancel() }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(AccessibilityText.closedCapsuleLabel(nowPlaying: model.nowPlaying))
     }
 
     private var content: CapsuleContent { model.resolvedCapsuleContent }

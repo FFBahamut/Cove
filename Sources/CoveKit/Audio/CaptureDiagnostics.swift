@@ -91,26 +91,24 @@ enum CaptureDiagnostics {
         }
 
         let works = tap.heard || screen.heard
-        let verdict: String
-        if !launchedByLaunchd {
-            verdict =
-                "Launched from a Terminal, so macOS checked the Terminal's permission. Run Diagnostics from Cove's menu instead."
-        } else if works {
-            verdict =
-                "Everything works: audio reaches Cove\(tap.heard ? " through the Core Audio tap" : " through ScreenCaptureKit")."
-        } else if tap.status == .permissionDenied || systemAudio == .denied {
-            verdict =
-                "System Audio Recording is off for Cove. Open System Settings > Privacy & Security > Screen & System Audio Recording and switch Cove on under \"System Audio Recording Only\" (or use Reset Permission in Cove's Permissions window)."
-        } else if tap.status == .running && tap.samples > 0 && !playing {
-            verdict = "Capture works, but nothing was playing during the test. Run it again while music plays."
-        } else if tap.status == .running && tap.samples > 0 {
-            verdict =
-                "The tap runs but only hears silence while audio plays. That usually means macOS is withholding access: switch Cove off and on under \"System Audio Recording Only\", then try again."
-        } else if case .failed(let reason) = tap.status {
-            verdict = "The Core Audio tap failed (\(reason)). Please send this report."
+        let tapPermissionDenied = tap.status == .permissionDenied || systemAudio == .denied
+        let tapReady = tap.status == .running || tap.status == .standby
+        let tapRunningWithSamples = tap.status == .running && tap.samples > 0
+        let tapFailureReason: String?
+        if case .failed(let reason) = tap.status {
+            tapFailureReason = reason
         } else {
-            verdict = "No audio reached Cove. Please send this report."
+            tapFailureReason = nil
         }
+        let verdict = makeVerdict(
+            launchedByLaunchd: launchedByLaunchd,
+            tapHeard: tap.heard,
+            screenHeard: screen.heard,
+            permissionDenied: tapPermissionDenied,
+            tapReady: tapReady,
+            tapRunningWithSamples: tapRunningWithSamples,
+            tapFailureReason: tapFailureReason,
+            playing: playing)
         add("Verdict: \(verdict)")
         add("Report: \(reportURL.path)")
 
@@ -119,6 +117,41 @@ enum CaptureDiagnostics {
             at: reportURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? report.write(to: reportURL, atomically: true, encoding: .utf8)
         return Result(report: report, verdict: verdict, captureWorks: works && launchedByLaunchd)
+    }
+
+    static func makeVerdict(
+        launchedByLaunchd: Bool,
+        tapHeard: Bool,
+        screenHeard: Bool,
+        permissionDenied: Bool,
+        tapReady: Bool,
+        tapRunningWithSamples: Bool,
+        tapFailureReason: String?,
+        playing: Bool
+    ) -> String {
+        if !launchedByLaunchd {
+            return
+                "Launched from a Terminal, so macOS checked the Terminal's permission. Run Diagnostics from Cove's menu instead."
+        }
+        if tapHeard || screenHeard {
+            return
+                "Everything works: audio reaches Cove\(tapHeard ? " through the Core Audio tap" : " through ScreenCaptureKit")."
+        }
+        if permissionDenied {
+            return
+                "System Audio Recording is off for Cove. Open System Settings > Privacy & Security > Screen & System Audio Recording and switch Cove on under \"System Audio Recording Only\" (or use Reset Permission in Cove's Permissions window)."
+        }
+        if !playing && tapReady {
+            return "Capture is ready, but nothing was playing during the test. Run it again while music plays."
+        }
+        if tapRunningWithSamples {
+            return
+                "The tap runs but only hears silence while audio plays. That usually means macOS is withholding access: switch Cove off and on under \"System Audio Recording Only\", then try again."
+        }
+        if let tapFailureReason {
+            return "The Core Audio tap failed (\(tapFailureReason)). Please send this report."
+        }
+        return "No audio reached Cove. Please send this report."
     }
 
     // MARK: - Helpers

@@ -95,6 +95,7 @@ struct TimerChip: View {
                 HStack(spacing: 4) {
                     Image(systemName: "timer")
                         .font(.system(size: 8, weight: .bold))
+                        .accessibilityHidden(true)
                     Text(CountdownTimer.format(left))
                         .font(.system(size: 9, weight: .bold, design: .rounded))
                         .monospacedDigit()
@@ -103,10 +104,12 @@ struct TimerChip: View {
                 .padding(.horizontal, 7)
                 .padding(.vertical, 2.5)
                 .background(GlassCapsule(highlighted: left <= 10, tint: accent))
+                .accessibilityValue(CountdownTimer.format(left))
             }
         }
         .buttonStyle(PressableButtonStyle())
         .help("Stop the timer")
+        .accessibilityLabel("Stop the timer")
         .transition(.scale(scale: 0.8, anchor: .topLeading).combined(with: .opacity))
     }
 }
