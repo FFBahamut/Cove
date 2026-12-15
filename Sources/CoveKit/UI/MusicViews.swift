@@ -764,6 +764,28 @@ struct ArtworkControls: View {
         .onTapGesture {
             if compact { model.actions.sendMediaCommand(.togglePlayPause) }
         }
+        .modifier(CompactPlayPauseAccessibility(compact: compact, isPlaying: info?.isPlaying ?? false) {
+            model.actions.sendMediaCommand(.togglePlayPause)
+        })
+    }
+}
+
+private struct CompactPlayPauseAccessibility: ViewModifier {
+    let compact: Bool
+    let isPlaying: Bool
+    let toggle: () -> Void
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if compact {
+            content
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(AccessibilityText.playPauseLabel(isPlaying: isPlaying))
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction { toggle() }
+        } else {
+            content
+        }
     }
 }
 

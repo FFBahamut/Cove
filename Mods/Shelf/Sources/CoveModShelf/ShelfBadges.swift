@@ -32,6 +32,8 @@ struct ShelfToggleButton: View {
         }
         .buttonStyle(PressableButtonStyle())
         .help(isOpen ? "Hide shelf" : "Show shelf")
+        .accessibilityLabel(isOpen ? "Hide shelf" : "Show shelf")
+        .accessibilityValue(count > 0 ? (count == 1 ? "1 item" : "\(count) items") : "")
     }
 }
 
@@ -50,5 +52,7 @@ struct ShelfCountBadge: View {
         }
         .foregroundStyle(accent)
         .shadow(color: accent.opacity(0.6), radius: 3)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(count == 1 ? "1 item on shelf" : "\(count) items on shelf")
     }
 }

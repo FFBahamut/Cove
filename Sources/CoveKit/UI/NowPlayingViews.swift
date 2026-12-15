@@ -330,6 +330,7 @@ struct VisualizerContainer: View {
                             )
                     )
                     .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
 
             if let volumeChip, skipChip == nil {

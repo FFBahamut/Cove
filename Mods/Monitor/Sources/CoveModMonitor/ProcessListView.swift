@@ -233,6 +233,7 @@ struct ProcessRowView: View {
                 Image(systemName: "gearshape.fill")
                     .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.6))
+                    .accessibilityHidden(true)
             }
         }
     }

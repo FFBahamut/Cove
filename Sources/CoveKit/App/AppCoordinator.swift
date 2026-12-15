@@ -988,6 +988,8 @@ extension AppCoordinator: StatusMenuHandling {
         }
     }
 
+    func toggleIsland() { toggleHotkeyPin() }
+
     func toggleOverlayVisibility() {
         let visible = !isOverlayVisible
         UserDefaults.standard.set(visible, forKey: DefaultsKey.overlayVisible)

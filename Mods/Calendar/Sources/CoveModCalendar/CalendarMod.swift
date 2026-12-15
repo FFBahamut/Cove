@@ -110,6 +110,7 @@ struct EventChip: View {
                         if event.callURL != nil {
                             Image(systemName: "video.fill")
                                 .font(.system(size: 8, weight: .bold))
+                                .accessibilityHidden(true)
                         }
                     }
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
@@ -122,6 +123,7 @@ struct EventChip: View {
         }
         .buttonStyle(PressableButtonStyle())
         .help(event.callURL != nil ? "Join the call" : "Open in Calendar")
+        .accessibilityHint(event.callURL != nil ? "Join the call" : "Open in Calendar")
         .transition(.scale(scale: 0.8, anchor: .topLeading).combined(with: .opacity))
     }
 }

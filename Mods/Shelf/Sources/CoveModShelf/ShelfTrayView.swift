@@ -135,6 +135,7 @@ struct ShelfItemView: View {
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 44, height: 44)
                     .padding(4)
+                    .accessibilityHidden(true)
                 Button {
                     shelf.remove(item.id)
                 } label: {
@@ -145,6 +146,7 @@ struct ShelfItemView: View {
                 }
                 .buttonStyle(.plain)
                 .help("Remove from shelf")
+                .accessibilityLabel("Remove from shelf")
                 .offset(x: 4, y: -4)
             }
             .overlay(alignment: .topLeading) {
@@ -155,6 +157,7 @@ struct ShelfItemView: View {
                         .padding(3)
                         .background(Circle().fill(NotchStyle.cyan.opacity(0.85)))
                         .offset(x: -2, y: -2)
+                        .accessibilityLabel("Pinned")
                         .transition(.scale.combined(with: .opacity))
                 }
             }

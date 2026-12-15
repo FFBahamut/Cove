@@ -69,6 +69,7 @@ struct RingGaugeView: View {
                     .font(.system(size: 6, weight: .heavy))
                     .opacity(isHighlighted ? 1 : 0.5)
                     .rotationEffect(.degrees(isHighlighted ? 180 : 0))
+                    .accessibilityHidden(true)
             }
             .foregroundStyle(.white.opacity(isHighlighted ? 0.95 : 0.55))
         }

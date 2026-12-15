@@ -28,16 +28,9 @@ update.json
 # --- Logs and test output ---------------------------------------------------
 .verify-logs/
 *.log
-Cove-Measure/
-Cove-TestLogs/
 
-# --- Scratch folders from test and optimization passes ----------------------
-Cove-Harness/
-Cove-Downloads/
-Cove-Baseline/
-Cove-PreDocs/
-Cove-private-extras/
-Cove-backup*/
+# --- Local scratch folders (never committed) -------------------------------
+/Cove-*/
 
 # --- Tools ------------------------------------------------------------------
 Mods/.add_mod.lock/

@@ -25,6 +25,7 @@ protocol StatusMenuHandling: AnyObject {
     var modMenuItems: [ModMenuItem] { get }
 
     func toggleOverlayVisibility()
+    func toggleIsland()
     func toggleDebugOverlay()
     func toggleTestSignal()
     func toggleLaunchAtLogin()
@@ -272,9 +273,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if handler.canCheckForUpdates {
             menu.addItem(item("Check for Updates…", #selector(checkForUpdates), checked: false, key: ""))
         }
-        let hint = NSMenuItem(title: "⌥N opens the island", action: nil, keyEquivalent: "")
-        hint.isEnabled = false
-        menu.addItem(hint)
+        let openIsland = item("Open Island", #selector(toggleIsland), checked: false, key: "n")
+        openIsland.keyEquivalentModifierMask = [.option]
+        menu.addItem(openIsland)
         menu.addItem(item("Quit Cove", #selector(quit), checked: false, key: "q"))
     }
 
@@ -289,6 +290,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     // MARK: Actions
 
     @objc private func toggleVisibility() { handler?.toggleOverlayVisibility() }
+    @objc private func toggleIsland() { handler?.toggleIsland() }
     @objc private func toggleTestSignal() { handler?.toggleTestSignal() }
     @objc private func retryCapture() { handler?.retryAudioCapture() }
     @objc private func runDiagnostics() { handler?.runAudioDiagnostics() }

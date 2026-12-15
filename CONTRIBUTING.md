@@ -4,6 +4,8 @@ Thanks for taking a look. Cove is small on purpose, so the bar for adding
 things to Cove Music itself is "does it make the music island better?".
 Anything else is a great fit for a mod (see [`Mods/README.md`](Mods/README.md)).
 
+By taking part, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Build
 
 You need macOS 14+ and Swift 6: Xcode 16 or later, or the Command Line
