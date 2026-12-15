@@ -42,7 +42,7 @@ body:
     attributes:
       label: Cove version and mods
       description: The version at the bottom of Settings, whether you downloaded a release or built it yourself, and the --with list you built with.
-      placeholder: 2.3.9, built myself with --with shelf,timer
+      placeholder: 2.4.0, built myself with --with shelf,timer
     validations:
       required: true
   - type: dropdown
