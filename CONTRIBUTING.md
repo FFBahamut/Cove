@@ -28,7 +28,7 @@ signed ad-hoc and macOS asks for the audio permission again.
 | --- | --- |
 | `Tools/test.sh` | Cove Music's tests (`swift test`, see below) |
 | `COVE_MODS=all Tools/test.sh` | Every test, mods included |
-| `./verify.sh` | What CI runs, minus the 10x repeat |
+| `./verify.sh` | What CI runs |
 | `SANITIZE=1 ./verify.sh` | The same, plus ThreadSanitizer and AddressSanitizer |
 
 `verify.sh` builds Cove Music alone *and* with every mod under complete

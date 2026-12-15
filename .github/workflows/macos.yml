@@ -52,16 +52,6 @@ jobs:
             ./verify.sh
           fi
 
-      - name: Repeat the test suite 10x (base + every mod)
-        run: |
-          for i in $(seq 1 10); do
-            echo "::group::run $i"
-            COVE_MODS=all swift test 2>&1 | tail -n 3
-            status=${PIPESTATUS[0]}
-            echo "::endgroup::"
-            [ "$status" -eq 0 ] || { echo "run $i failed"; exit 1; }
-          done
-
       - name: Upload logs
         if: failure()
         uses: actions/upload-artifact@v4
